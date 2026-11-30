@@ -8,6 +8,6 @@ terraform {
 }
 
 resource "local_file" "ci_example" {
-  filename="${path.module}/ci-example.txt"
+  filename = "${path.module}/ci-example.txt"
   content  = "Terraform CI checks passed."
 }
