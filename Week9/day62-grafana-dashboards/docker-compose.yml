@@ -1,0 +1,25 @@
+services:
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: day62-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+  node-exporter:
+    image: prom/node-exporter:v1.8.2
+    container_name: day62-node-exporter
+    ports:
+      - "9100:9100"
+
+  grafana:
+    image: grafana/grafana:11.2.2
+    container_name: day62-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
