@@ -1,0 +1,6 @@
+{"level":"info","service":"orders","msg":"order created","latency_ms":42}
+{"level":"warn","service":"payments","msg":"retrying gateway","latency_ms":310}
+{"level":"error","service":"orders","msg":"database timeout","latency_ms":1250}
+{"level":"error","service":"auth","msg":"invalid token","latency_ms":18}
+{"level":"info","service":"orders","msg":"order shipped","latency_ms":85}
+{"level":"error","service":"payments","msg":"payment failed","latency_ms":950}
