@@ -1,0 +1,14 @@
+route:
+  receiver: "default-receiver"
+  group_by: ["alertname", "job"]
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 1h
+  routes:
+    - matchers:
+        - severity="critical"
+      receiver: "critical-receiver"
+
+receivers:
+  - name: "default-receiver"
+  - name: "critical-receiver"
