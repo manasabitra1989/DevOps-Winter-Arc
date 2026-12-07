@@ -1,0 +1,9 @@
+services:
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: day66-prometheus-slo
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./slo-rules.yml:/etc/prometheus/slo-rules.yml:ro

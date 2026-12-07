@@ -1,0 +1,26 @@
+groups:
+  - name: slo-recording-rules
+    rules:
+      # Error ratio over a 5-minute window
+      - record: job:http_error_ratio:rate5m
+        expr: |
+          sum(rate(prometheus_http_requests_total{code!~"2.."}[5m]))
+          /
+          sum(rate(prometheus_http_requests_total[5m]))
+
+      # Availability SLI
+      - record: job:http_availability_sli:rate5m
+        expr: 1 - job:http_error_ratio:rate5m
+
+  - name: slo-burn-rate-alerts
+    rules:
+      # Target SLO = 99%, error budget = 1%
+      - alert: HighErrorBudgetBurnRate
+        expr: job:http_error_ratio:rate5m > (5 * 0.01)
+        for: 30s
+        labels:
+          severity: critical
+          slo: "99-percent"
+        annotations:
+          summary: "Fast error budget burn detected"
+          description: "Error ratio is {{ $value | humanizePercentage }}, exceeding 5x burn rate for a 99% SLO."
