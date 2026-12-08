@@ -6,3 +6,4 @@ Week5-Integration-Project/
 crash.log
 *.tfvars
 !example.tfvars
+config.env
