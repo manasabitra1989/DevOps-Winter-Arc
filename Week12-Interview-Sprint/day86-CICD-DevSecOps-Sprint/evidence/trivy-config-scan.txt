@@ -1,0 +1,17 @@
+2026-12-27T05:30:34Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-27T05:30:34Z	INFO	[checks-client] Need to update the checks bundle
+2026-12-27T05:30:34Z	INFO	[checks-client] Downloading the checks bundle...
+234.57 KiB / 234.57 KiB [------------------------------------------------------] 100.00% ? p/s 200ms2026-12-27T05:30:36Z	INFO	Detected config files	num=0
+2026-12-27T05:30:36Z	WARN	[report] Supported files for scanner(s) not found.	scanners=[misconfig]
+
+Report Summary
+
+┌────────┬──────┬───────────────────┐
+│ Target │ Type │ Misconfigurations │
+├────────┼──────┼───────────────────┤
+│   -    │  -   │         -         │
+└────────┴──────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
